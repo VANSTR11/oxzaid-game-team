@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayo Bangun Game 2D & 3D</title>
+<meta name="claude:search" content="Halaman ajakan bergabung membuat game 2D dan 3D. Pengunjung memilih dimensi, melihat peran tim, lalu menyusun pesan pendaftaran. Ada animasi kubus berputar dan karakter piksel.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--ink:#17123d;--pop:#5b3df5;--sun:#ffc531;--card:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120e30;--ink:#f0eeff;--pop:#9d8bff;--card:#1f1a47;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#120e30;--ink:#f0eeff;--pop:#9d8bff;--card:#1f1a47;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px 60px}
+h1{font-size:clamp(2.6rem,10vw,5.2rem);line-height:.95;margin:.2em 0}
+h2{font-size:1.8rem;margin:56px 0 12px}
+.stage{height:260px;position:relative;perspective:700px;display:grid;place-items:center;overflow:hidden}
+.cube{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite;transition:transform .5s}
+.cube i{position:absolute;inset:0;border:3px solid var(--ink);background:var(--pop);opacity:.85}
+.cube i:nth-child(1){transform:translateZ(55px)}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(55px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(55px);background:var(--sun)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(55px);background:var(--sun)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(55px);background:#ff5d8f}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(55px);background:#ff5d8f}
+.flat .cube{animation:hop .7s ease-in-out infinite alternate}
+.flat .cube i:not(:first-child){display:none}
+.flat .cube i{transform:none;box-shadow:8px 8px 0 var(--sun)}
+.ground{position:absolute;bottom:18px;left:0;width:200%;height:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 30px,transparent 30px 50px);animation:run 1.2s linear infinite}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(720deg)}}
+@keyframes hop{from{transform:translateY(40px) scale(1.1,.9)}to{transform:translateY(-50px) rotate(12deg)}}
+@keyframes run{to{transform:translateX(-200px)}}
+button,.btn{font:800 1rem 'Bricolage Grotesque',system-ui,sans-serif;border:3px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:10px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:translate(4px,4px);box-shadow:none}
+button[aria-pressed=true],.cta{background:var(--sun);color:#17123d}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.roles div{background:var(--card);padding:16px;border-radius:14px;border-left:8px solid var(--pop)}
+input,select,textarea{width:100%;font:inherit;padding:11px;margin:4px 0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+.ketua{position:relative;overflow:hidden;text-align:center;margin:18px 0;padding:14px;border-radius:18px;background:#17123d;color:#fff;border:3px solid #ffc531;animation:glow 2s ease-in-out infinite alternate}
+.ketua span{display:block;font-size:2.2rem;animation:mahkota 1.6s ease-in-out infinite}
+.ketua strong{display:block;font-size:clamp(2rem,10vw,3.6rem);line-height:1.15}
+.ketua b{display:inline-block;color:#ffc531;animation:huruf 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.1s)}
+.ketua::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff6 50%,transparent 60%);transform:translateX(-100%);animation:kilau 2.8s infinite;pointer-events:none}
+@keyframes glow{from{box-shadow:0 0 6px #ffc531}to{box-shadow:0 0 34px #ffc531}}
+@keyframes mahkota{50%{transform:translateY(-8px) rotate(8deg)}}
+@keyframes huruf{0%,60%,100%{transform:none}30%{transform:translateY(-12px) rotateY(360deg);color:#ff5d8f}}
+@keyframes kilau{60%,100%{transform:translateX(100%)}}
+.jalan{height:14px;border:2px solid var(--ink);border-radius:9px;overflow:hidden}
+.jalan i{display:block;height:100%;background:linear-gradient(90deg,var(--pop),#ff5d8f,#ffc531);animation:isi 4s ease-in-out infinite}
+@keyframes isi{from{width:0}80%,to{width:100%}}
+details{background:var(--card);padding:12px 16px;border-radius:10px;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Ayo bangun game bareng!</h1>
+<p>Kami mencari teman untuk membuat game 2D dan 3D. Pemula boleh ikut, yang penting mau belajar dan menyelesaikan karya.</p>
+<div class="ketua"><span aria-hidden="true">👑</span><strong id="nk" aria-label="OXZAID">OXZAID</strong>Ketua tim</div>
+<a class="btn cta" href="#daftar" id="go">Saya mau ikut</a>
+<canvas id="cv" aria-label="Animasi donat 3D atau bola memantul" style="display:block;width:100%;height:300px;margin:20px 0 6px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#2b2170,#0c0924);touch-action:manipulation"></canvas>
+<p><small>Ketuk animasinya: di 3D putaran makin cepat, di 2D muncul bola baru.</small></p>
+<div class="row">
+<button id="b3" aria-pressed="true">Dunia 3D</button>
+<button id="b2" aria-pressed="false">Dunia 2D</button>
+</div>
+<p id="info">3D: judul, genre, dan engine belum ditentukan.</p>
+
+<h2>Pilih peranmu</h2>
+<div class="roles">
+<div><b>Programmer</b><br>Membuat gerakan, aturan, dan sistem game.</div>
+<div><b>Artis 2D / 3D</b><br>Menggambar sprite atau memodelkan karakter.</div>
+<div><b>Animator</b><br>Menghidupkan karakter dan efek.</div>
+<div><b>Desainer game</b><br>Merancang level, cerita, dan tantangan.</div>
+<div><b>Musik dan suara</b><br>Membuat lagu latar dan efek bunyi.</div>
+<div><b>Penguji</b><br>Memainkan, mencari bug, memberi saran.</div>
+</div>
+
+<h2>Info proyek</h2>
+<p>Judul: <b>belum ditentukan</b><br>Genre: <b>belum ditentukan</b><br>Engine: <b>belum ditentukan</b></p>
+
+<h2>Jadwal dan komitmen</h2>
+<p>Jam kerja per minggu dan grup komunikasi disepakati bersama sebelum mulai.</p>
+
+<h2>Anggota tim</h2>
+<div class="roles">
+<div><b>OXZAID</b><br>Ketua tim</div>
+<div><b>Kursi kosong</b><br>Bisa jadi milikmu</div>
+</div>
+
+<h2>Peta jalan</h2>
+<div class="jalan"><i></i></div>
+<ol><li>Ide</li><li>Prototipe</li><li>Uji coba</li><li>Rilis</li></ol>
+
+<h2>Tanya jawab</h2>
+<details><summary>Apakah pemula boleh ikut?</summary><p>Boleh, yang penting mau belajar.</p></details>
+<details><summary>Perlu laptop?</summary><p>Sebaiknya punya, terutama untuk programmer dan artis 3D. Peran penguji atau desainer bisa mulai dari HP.</p></details>
+<details><summary>Apakah dibayar?</summary><p>Tanyakan ke ketua. Pembagian hak dan hasil disepakati sebelum game dijual.</p></details>
+
+<h2>Syarat dan aturan</h2>
+<h2>Persyaratan anggota</h2>
+<ul><li>Mau belajar dan bisa bekerja sama.</li><li>Punya waktu yang jelas dan memberi kabar kalau berhalangan.</li><li>Di bawah 18 tahun wajib punya izin orang tua atau wali.</li></ul>
+<h2>Vibe coding boleh, asal tahu aturan</h2>
+<p>Silakan pakai AI untuk menulis kode, dengan syarat:</p>
+<ul>
+<li>Pahami kodenya dan bisa menjelaskannya ke tim.</li>
+<li>Uji dulu di komputermu sebelum digabungkan.</li>
+<li>Jangan masukkan kata sandi, kunci API, atau data pribadi ke AI.</li>
+<li>Pakai aset dan kode yang lisensinya boleh digunakan.</li>
+<li>Beri tahu tim bagian mana yang dibantu AI.</li>
+</ul>
+
+<h2>Aturan penting tim</h2>
+<ul>
+<li>Saling menghormati. Tidak ada hinaan, SARA, atau perundungan.</li>
+<li>Kerjakan tugas sesuai kesepakatan, dan kabari kalau berhalangan.</li>
+<li>Simpan perubahan lewat GitHub, jangan menimpa karya teman.</li>
+<li>Dilarang mencuri aset atau kode milik orang lain.</li>
+<li>Jangan sebarkan data pribadi anggota atau proyek rahasia tanpa izin.</li>
+<li>Sepakati pembagian hak dan hasil sebelum game dijual.</li>
+<li>Kritik karyanya, bukan orangnya.</li>
+<li><b>Dilarang membocorkan rahasia game</b> (ide, cerita, kode, desain, musik, atau versi uji coba) ke publik atau orang lain tanpa izin ketua.</li>
+<li>Dilarang mengunggah, menyalin, atau menjual karya tim atas nama sendiri.</li>
+<li>Dilarang membagikan akses akun, repository, atau file proyek ke orang luar.</li>
+<li>Anggota yang keluar tetap wajib menjaga rahasia proyek.</li>
+<li>Pelanggaran bisa berakibat teguran atau dikeluarkan dari tim.</li>
+</ul>
+
+<h2>Perlindungan hak cipta</h2>
+<ul>
+<li>Menurut UU No. 28 Tahun 2014, hak cipta timbul otomatis setelah karya diwujudkan nyata. Permainan video dan program komputer termasuk karya yang dilindungi.</li>
+<li>Pencatatan di DJKI tidak wajib, tetapi membantu sebagai bukti.</li>
+<li>Sebelum mulai, buat kesepakatan tertulis: siapa pemegang hak, pembagian hasil, dan nasib karya jika anggota keluar.</li>
+<li>Simpan bukti karya: riwayat commit, file asli, dan tanggal.</li>
+<li>Kode, gambar, dan musik dari luar harus sesuai lisensinya.</li>
+</ul>
+<p><small>UU ini sedang dalam proses revisi pada 2026, jadi cek aturan terbaru. Ini ringkasan, bukan nasihat hukum.</small></p>
+<h2>Kumpul tim</h2>
+<p>Anggota yang bisa hadir atau tinggal berdekatan diajak berkumpul di satu tempat agar komunikasi lebih mudah. Yang jauh tetap bisa ikut secara online.</p>
+<ul><li>Tempat dan jadwal disepakati bersama.</li><li>Pertemuan pertama di tempat umum.</li><li>Beri tahu keluarga. Anggota di bawah 18 tahun harus seizin dan didampingi orang tua atau wali.</li><li>Jangan tulis alamat rumah di halaman publik.</li><li>Kehadiran tatap muka tidak wajib.</li></ul>
+<h2>Surat perjanjian wajib ditandatangani</h2>
+<div style="background:var(--card);border:3px double var(--ink);padding:18px;border-radius:6px">
+<p>Dengan hormat,</p>
+<p>Sebelum bergabung, setiap anggota wajib membaca dan menandatangani surat perjanjian dari ketua. Anggota di bawah 18 tahun juga memerlukan tanda tangan orang tua atau wali. Isinya mencakup kewajiban anggota, rahasia proyek, hak cipta dan hasil, pertemuan tim, serta sanksi.</p>
+<p>Pelanggar dapat ditegur, dikeluarkan, diminta mengganti kerugian, atau diproses menurut hukum yang berlaku.</p>
+<p>Hormat saya,<br><b>OXZAID</b>, ketua tim</p>
+</div>
+
+<h2 id="daftar">Daftar</h2>
+<form id="f">
+<label>Nama<input name="nama" required></label>
+<label>Kota atau kecamatan (boleh kosong)<input name="kota"></label>
+<label>Peran<select name="peran"><option>Programmer</option><option>Artis 2D / 3D</option><option>Animator</option><option>Desainer game</option><option>Musik dan suara</option><option>Penguji</option></select></label>
+<label>Bisa hadir saat kumpul?<select name="hadir"><option>Bisa</option><option>Kadang</option><option>Online saja</option></select></label>
+<label>Ceritakan pengalamanmu (boleh belum ada)<textarea name="cerita" rows="3"></textarea></label>
+<button class="cta">Kirim pendaftaran</button>
+<p id="hasil" role="status"></p>
+<textarea id="pesan" rows="5" hidden readonly></textarea>
+</form>
+
+</main>
+<script>
+// Isi dengan nomor WhatsApp kamu, format 628xxxxxxxxxx
+const NOMOR_WA = "6285181365103";
+const $ = id => document.getElementById(id);
+$("nk").innerHTML = [..."OXZAID"].map((c, i) => c === " " ? " " : `<b aria-hidden="true" style="--i:${i}">${c}</b>`).join("");
+function mode(dua){
+  is2D = dua;
+  $("b2").setAttribute("aria-pressed", dua);
+  $("b3").setAttribute("aria-pressed", !dua);
+  $("info").textContent = dua
+    ? "2D: judul, genre, dan engine belum ditentukan."
+    : "3D: judul, genre, dan engine belum ditentukan.";
+}
+var is2D = false;
+const cv = $("cv"), g = cv.getContext("2d");
+const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 300, a = 0, boost = 0;
+const bola = [], acak = (x, y) => x + Math.random() * (y - x);
+const tambah = (x, y) => { bola.push({x, y, vx: acak(-4, 4), vy: 0, r: acak(14, 28), h: acak(0, 360)}); if (bola.length > 12) bola.shift(); };
+function ukur(){ const s = devicePixelRatio || 1; W = cv.clientWidth; cv.width = W * s; cv.height = H * s; g.setTransform(s,0,0,s,0,0); }
+function titik(x, y, r, warna){ g.fillStyle = warna; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+function gambar(){
+  g.clearRect(0, 0, W, H);
+  for (let i = 0; i < 60; i++) titik((i * 97 + a * (i % 3 + 1) * 12) % W, i * 53 % H, (i % 3 + 1) * .5, "#fff8");
+  if (is2D) {
+    for (const b of bola) {
+      b.vy += .45; b.x += b.vx; b.y += b.vy;
+      if (b.y > H - b.r) { b.y = H - b.r; b.vy *= -.86; b.vx *= .99; if (Math.abs(b.vy) < 2) b.vy = -acak(8, 13); }
+      if (b.x < b.r || b.x > W - b.r) { b.vx *= -1; b.x = Math.max(b.r, Math.min(W - b.r, b.x)); }
+      g.fillStyle = "#0006"; g.beginPath(); g.ellipse(b.x, H - 5, b.r * (.4 + .6 * b.y / H), 4, 0, 0, 7); g.fill();
+      const c = g.createRadialGradient(b.x - b.r/3, b.y - b.r/3, 2, b.x, b.y, b.r);
+      c.addColorStop(0, "#fff"); c.addColorStop(.3, `hsl(${b.h} 90% 60%)`); c.addColorStop(1, `hsl(${b.h} 80% 25%)`);
+      titik(b.x, b.y, b.r, c);
+    }
+  } else {
+    const p = [], ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(a * .6), sb = Math.sin(a * .6);
+    const putar = (x, y, z) => { const y1 = y * ca - z * sa, z1 = y * sa + z * ca; return [x * cb - y1 * sb, x * sb + y1 * cb, z1]; };
+    for (let u = 0; u < 6.28; u += .09) for (let v = 0; v < 6.28; v += .2) {
+      const R = 85 + 34 * Math.cos(v);
+      const q = putar(R * Math.cos(u), R * Math.sin(u), 34 * Math.sin(v));
+      const n = putar(Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v));
+      p.push([...q, Math.max(0, -.4 * n[0] - .6 * n[1] - .7 * n[2])]);
+    }
+    p.sort((m, n) => n[2] - m[2]);
+    for (const [x, y, z, l] of p) { const k = 400 / (400 + z); titik(W/2 + x * k, H/2 + y * k, 5 * k, `hsl(${255 - l * 210} 90% ${18 + l * 55}%)`); }
+  }
+}
+function gerak(){ a += .012 + boost; boost *= .95; gambar(); requestAnimationFrame(gerak); }
+cv.onpointerdown = e => { if (is2D) tambah(e.offsetX, e.offsetY); else boost = .15; if (diam) gambar(); };
+ukur(); for (let i = 1; i < 6; i++) tambah(W * i / 6, 60 + i * 20);
+addEventListener("resize", () => { ukur(); gambar(); });
+if (diam) { a = 1; gambar(); } else gerak();
+$("b2").onclick = () => mode(true);
+$("b3").onclick = () => mode(false);
+if (diam) ["b2","b3"].forEach(i => $(i).addEventListener("click", gambar));
+$("go").onclick = e => { e.preventDefault(); $("daftar").scrollIntoView({behavior:"smooth"}); };
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const t = `Halo, saya ${d.get("nama")} mau ikut membuat game.\nPeran: ${d.get("peran")}\nKota: ${d.get("kota") || "-"}\nBisa kumpul: ${d.get("hadir")}\nPengalaman: ${d.get("cerita") || "belum ada"}`;
+  $("pesan").value = t;
+  $("pesan").hidden = false;
+  if (NOMOR_WA) {
+    $("hasil").innerHTML = "";
+    const a = document.createElement("a");
+    a.className = "btn"; a.target = "_blank"; a.rel = "noopener";
+    a.href = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(t)}`;
+    a.textContent = "Buka WhatsApp";
+    $("hasil").append(a);
+  } else {
+    $("pesan").select();
+    $("hasil").textContent = "Belum terkirim. Salin pesan di bawah, lalu kirim ke pengajak tim.";
+  }
+};
+</script>
+</body>
+</html>
